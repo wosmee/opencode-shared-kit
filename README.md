@@ -6,7 +6,9 @@
 В репо **нет токенов, ключей, почт, телефонов и путей к личным хранилищам** — всё персональное вырезано при сборке.
 
 ## Состав
-- `skills/` — 148 скиллов в формате Agent Skills (`<категория>/<id>/SKILL.md`). OpenCode находит их по `SKILL.md` внутри подпапок.
+- `skills/` — 150 скиллов в формате Agent Skills (`<категория>/<id>/SKILL.md`). OpenCode находит их по `SKILL.md` внутри подпапок.
+  - `process/obsidian-vault-locate` — автообнаружение хранилища Obsidian через `obsidian.json` / маркер `.obsidian` и вечное закрепление пути в `~/.config/opencode/obsidian-vault.path` + `AGENTS.md`.
+  - `process/session-close-ritual` — «закрой сессию»: итог в заметку Obsidian + ретроспектива граблей, без внешних задачников.
 - `opencode.jsonc.example` — шаблон глобального конфига с MCP-серверами (Cloudflare Code Mode, Context7, Obsidian Local REST API, опционально sequential-thinking / GitHub).
 - `AGENTS.md.example` — базовые правила для `~/.config/opencode/AGENTS.md`.
 - `plugins/rtk.ts` — опциональный локальный плагин (переписывание команд через `rtk`, нужен установленный `rtk` в PATH).
