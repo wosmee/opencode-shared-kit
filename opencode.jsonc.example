@@ -1,0 +1,48 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+
+  // Скопируй в ~/.config/opencode/opencode.jsonc, объединив со своими настройками.
+  // Секреты — только через {env:ИМЯ} или {file:ПУТЬ}, не в этом файле.
+
+  "mcp": {
+    "timeout": { "startup": 120000, "catalog": 60000 },
+    "servers": {
+      "cloudflare": {
+        "type": "remote",
+        "url": "https://mcp.cloudflare.com/mcp",
+        "oauth": {}
+      },
+      "context7": {
+        "type": "remote",
+        "url": "https://mcp.context7.com/mcp"
+      },
+      "obsidian": {
+        "type": "local",
+        "command": ["npx", "-y", "mcp-obsidian"],
+        "environment": {
+          "OBSIDIAN_API_KEY": "{env:OBSIDIAN_API_KEY}"
+        }
+      }
+      // Несколько аккаунтов Cloudflare — отдельный сервер на аккаунт:
+      // "cloudflare-work": {
+      //   "type": "remote",
+      //   "url": "https://mcp.cloudflare.com/mcp",
+      //   "oauth": false,
+      //   "headers": { "Authorization": "Bearer {env:CF_TOKEN_WORK}" }
+      // },
+      // Опционально:
+      // "sequential-thinking": {
+      //   "type": "local",
+      //   "command": ["npx", "-y", "@modelcontextprotocol/server-sequential-thinking"]
+      // }
+    }
+  },
+
+  "plugins": ["opencode-planning-with-files"],
+
+  "compaction": {
+    "auto": true,
+    "keep": { "tokens": 30000 },
+    "buffer": "15%"
+  }
+}
